@@ -1,0 +1,21 @@
+curl 
+
+# REGISTER
+
+curl -i -X POST http://localhost:8080/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"username": "kushal", "password": "test123"}'
+
+# Save cookies from the login response
+curl -i -b cookies.txt -c cookies.txt -X POST http://localhost:8080/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username": "kushal", "password": "test123"}'
+
+# Reuse them on the next request
+curl -i -b cookies.txt http://localhost:8080/auth/me
+
+curl -X DELETE -i -b cookies.txt http://localhost:8080/auth/logout
+
+24E7FC6BCA94124F297347F0950AF8EA
+
+B6D5C4AC74E208A58A81AEB1D23AB29B
