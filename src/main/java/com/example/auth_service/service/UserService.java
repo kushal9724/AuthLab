@@ -42,4 +42,9 @@ public class UserService {
 
         return user;
     }
+
+    public User getById(Long userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+    }
 }
